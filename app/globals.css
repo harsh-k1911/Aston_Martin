@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-valkyrie-green: #004225;
+  --color-valkyrie-lime: #C1FF07;
+  --color-carbon-black: #0a0a0a;
+  --color-ghost-white: #f8f8f8;
+  --color-hud-green: #00ff88;
+  --color-hud-dim: rgba(193, 255, 7, 0.15);
+
+  --font-orbitron: var(--font-orbitron);
+  --font-rajdhani: var(--font-rajdhani);
+}
+
+/* ─── Base Reset ──────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto; /* framer-motion manages scroll */
+}
+
+body {
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ─── Custom Scrollbar ────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C1FF07;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d4ff4a;
+}
+
+/* ─── Selection ───────────────────────────────────── */
+::selection {
+  background: rgba(193, 255, 7, 0.3);
+  color: #f8f8f8;
+}
+
+/* ─── HUD Scan Line Effect ────────────────────────── */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.hud-scanline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(193, 255, 7, 0.03) 2px,
+    rgba(193, 255, 7, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── Glow Utilities ──────────────────────────────── */
+.glow-lime {
+  text-shadow:
+    0 0 7px rgba(193, 255, 7, 0.6),
+    0 0 20px rgba(193, 255, 7, 0.3),
+    0 0 42px rgba(193, 255, 7, 0.15);
+}
+
+.glow-lime-box {
+  box-shadow:
+    0 0 8px rgba(193, 255, 7, 0.4),
+    0 0 24px rgba(193, 255, 7, 0.15),
+    inset 0 0 8px rgba(193, 255, 7, 0.1);
+}
+
+/* ─── HUD Corner Brackets ─────────────────────────── */
+.hud-bracket {
+  position: relative;
+}
+
+.hud-bracket::before,
+.hud-bracket::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: rgba(193, 255, 7, 0.5);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.hud-bracket::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.hud-bracket::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+/* ─── Typing Cursor ───────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: '▌';
+  color: #C1FF07;
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+  font-size: 0.8em;
+}
+
+/* ─── Pulse ring for CTA ──────────────────────────── */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1px solid #C1FF07;
+  border-radius: inherit;
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
